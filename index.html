@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>종합건강보험 대화형 상담 · 카드형 (프로토타입)</title>
+<!-- 폰트: Spoqa Han Sans Neo (Figma 지정 폰트). 사내 폰트 경로가 있으면 교체 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css">
+<link rel="stylesheet" href="assets/css/advisor-card.css">
+<script>
+    // [연동 필요] 임의 URL을 넣지 않는다. 대화 데이터는 spec/card-scenario.json 에서 고친다.
+    window.ADVISOR_CARD_CONFIG = {
+        scenarioUrl: 'data/card-scenario.json',
+        resultUrl: 'result.html',
+        logoUrl: 'assets/img/logo-lp-mo.png',   // 기존 프로토타입과 같은 로고 경로
+        avatarUrl: 'assets/img/avatar-face.png',   // 상담사 얼굴 (70x56, 2x)
+        heroImageUrl: 'assets/img/hero-intro.png'    // 히어로 캐릭터 (160x300, 2x)
+    };
+</script>
+</head>
+<body>
+<div class="ac-wrap">
+    <header class="ac-nav">
+        <a href="javascript:;" class="ac-nav__menu" aria-label="전체메뉴"><i></i><i></i><i></i></a>
+        <a href="javascript:;" class="ac-nav__logo"><img id="acLogo" alt="교보라이프플래닛생명"></a>
+        <a href="javascript:;" class="ac-nav__pill"><span>상담하기</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </header>
+    <main class="ac-chat" id="acChat" aria-live="polite"></main>
+</div>
+<div class="ac-toast" id="acToast" role="status"></div>
+<script src="assets/js/advisor-card.js"></script>
+</body>
+</html>

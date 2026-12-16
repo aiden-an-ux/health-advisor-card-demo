@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>종합건강보험 설계 결과 · 카드형 (프로토타입)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css">
+<link rel="stylesheet" href="assets/css/advisor-card.css">
+<script>
+    // 대화 데이터: spec/card-scenario.json, 결과 데이터: spec/card-result.json
+    window.ADVISOR_CARD_CONFIG = {
+        scenarioUrl: 'data/card-scenario.json',
+        resultUrl: 'data/card-result.json',
+        backUrl: 'index.html',
+        avatarUrl: 'assets/img/avatar-face.png',   // 상담사 얼굴 (70x56, 2x)
+        joinUrl: null   // [연동 필요: 가입 화면 URL] 정해지기 전에는 누르면 안내만 표시
+    };
+</script>
+</head>
+<body>
+<div class="ac-wrap" id="acRoot"></div>
+<div class="ac-toast" id="acToast" role="status"></div>
+<div class="ac-dim" id="acDim"></div>
+<div class="ac-sheet" id="acSheet" role="dialog" aria-modal="true"></div>
+<script src="assets/js/advisor-card-result.js"></script>
+</body>
+</html>

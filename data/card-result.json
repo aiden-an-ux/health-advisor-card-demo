@@ -1,0 +1,471 @@
+{
+ "_readme": "결과 페이지(Figma 68:3979) 데이터. 금액·보험료는 모두 가상 예시값이다(실제 요율표·가입금액 기준 없음). status가 'figma'인 값은 Figma 화면에 있는 값, 'draft'는 Figma에 없어 임시로 채운 값. 기본 상태(37세 남성, 큰 병+치료, 전기납 80세 만기)에서 월 57,860원이 Figma와 일치해야 한다.",
+ "summary": {
+  "bubble": "선택하신 내용을 바탕으로 보장을 구성했어요 확인 후 추가하거나 삭제 할 수 있어요",
+  "product": "(무)교보라플 맞춤건강종합보험",
+  "age_line": "고객님은 현재 {age}세예요.",
+  "body": "{pay_text}하고 {term_text} {groups} 보장을 받을 수 있어요",
+  "hint": "보장 내용을 확인하고 추가하거나 삭제 할 수 있어요",
+  "detail_link": "보장내용 자세히보기 >",
+  "budget_text": {
+   "lead": "선택하신 보장과 예산을 반영해서 보장을 준비했어요.",
+   "ok": "선택하신 예산 안에서 모두 준비할 수 있었어요.",
+   "ok_open": "선택하신 보장을 모두 담았어요.",
+   "ok_none": "예산을 정하지 않으셔서 선택하신 보장을 모두 담았어요.",
+   "lack": "선택하신 예산이 부족해서 {names}{은는} 준비하지 못했어요.",
+   "lack_rec": "해당 보장을 추가해서 예산과 비교해 보시는 걸 추천해요.",
+   "over_first": "가장 우선순위가 높은 {first}만 담아도 예산을 넘어요.",
+   "compare": "선택 예산 월 {budget} · 현재 월 {total}원",
+   "compare_in": "예산 안이에요",
+   "compare_over": "예산보다 {diff}원 많아요",
+   "status": "draft (요청: 2026-12-16)"
+  },
+  "age_line_status": "deprecated (예산 반영 문구로 대체)",
+  "body_status": "deprecated (예산 반영 문구로 대체)"
+ },
+ "defaults": {
+  "gender": "M",
+  "gender_status": "draft (Figma 결과 화면에 37세·남성으로만 표시. 설계 페이지에는 생년월일·성별 입력 단계가 없음)",
+  "age_limit": {
+   "min": 19,
+   "max": 70,
+   "status": "draft (가입 연령 기준 미확인)"
+  }
+ },
+ "conditions": {
+  "title": "가입내용 확인 및 설계 조건",
+  "hint": "금액을 줄이거나 납입 기간을 늘리면 월 보험료가 낮아져요.",
+  "terms": [
+   {
+    "id": "t80",
+    "label": "80세 만기",
+    "age": 80,
+    "factor": 1.0
+   },
+   {
+    "id": "t90",
+    "label": "90세 만기",
+    "age": 90,
+    "factor": 1.12
+   },
+   {
+    "id": "t100",
+    "label": "100세 만기",
+    "age": 100,
+    "factor": 1.22
+   }
+  ],
+  "terms_status": "t80=figma, t90·t100=draft",
+  "pays": [
+   {
+    "id": "full",
+    "label": "전기납",
+    "text": "{age}세까지 납입",
+    "factor": 1.0
+   },
+   {
+    "id": "y20",
+    "label": "20년납",
+    "text": "20년간 납입",
+    "factor": 1.28
+   },
+   {
+    "id": "y10",
+    "label": "10년납",
+    "text": "10년간 납입",
+    "factor": 1.85
+   }
+  ],
+  "pays_status": "full=figma, y20·y10=draft"
+ },
+ "premium": {
+  "ref_age": 37,
+  "age_exp": 0.045,
+  "ref_status": "37세 남성 기준값. 나이 계수 = exp(age_exp × (나이 − ref_age)). 모두 가상.",
+  "scale_by_budget": {
+   "b5": 1.0,
+   "b5_10": 1.0,
+   "b10_15": 1.0,
+   "b15": 1.0,
+   "bnone": 1.0
+  },
+  "scale_by_age": {
+   "a19_29": 1.0,
+   "a30_39": 1.0,
+   "a40_49": 1.0,
+   "a50p": 1.0
+  },
+  "scale_note": "예산·연령대에 따라 가입금액을 키우거나 줄이는 규칙. 지금은 모두 1.0(변화 없음). 숫자를 바꾸면 보장 금액과 보험료가 같은 비율로 변한다.",
+  "waiver_rate": 0.03,
+  "waiver_status": "draft (납입면제 특약을 켜면 보험료에 더해지는 비율)"
+ },
+ "base_contract": {
+  "title": "기본계약",
+  "death": {
+   "label": "사망보험금",
+   "default": 3000000,
+   "options": [
+    3000000,
+    5000000,
+    10000000
+   ],
+   "per_man_won": 12,
+   "status": "default=figma(300만원), options·per_man_won=draft"
+  }
+ },
+ "waiver": {
+  "label": "보험료납입면제 보장특약",
+  "desc": "약관에서 정한 장해나 질병진단 시, 고객이 보험료를 내지 않아도 라플이 대신 납입하여 보장이 계속 됩니다.",
+  "default_on": false
+ },
+ "concern_groups": {
+  "big": [
+   "cancer_diag",
+   "bh_diag"
+  ],
+  "treat": [
+   "surgery_chemo"
+  ],
+  "sudden": [
+   "general_surgery",
+   "hospital",
+   "fracture"
+  ],
+  "income": [
+   "cancer_diag",
+   "bh_diag"
+  ],
+  "common": [
+   "life"
+  ],
+  "unknown": [
+   "cancer_diag",
+   "bh_diag",
+   "surgery_chemo"
+  ],
+  "mapping_status": "big·treat=figma 화면으로 확인, 나머지는 draft (earlier 시나리오의 topic→보장 묶음을 따름)",
+  "amount_scale": {
+   "income": {
+    "cancer_diag": 1.5,
+    "bh_diag": 1.5
+   }
+  },
+  "amount_scale_status": "draft (소득 공백을 고르면 진단 보장 금액을 키우는 배율)"
+ },
+ "group_order": [
+  "cancer_diag",
+  "bh_diag",
+  "surgery_chemo",
+  "general_surgery",
+  "hospital",
+  "fracture",
+  "life"
+ ],
+ "groups": {
+  "cancer_diag": {
+   "name": "암 진단 보장",
+   "short": "암 진단",
+   "ref_premium": 18715,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.92
+   },
+   "items": [
+    {
+     "name": "암 진단보험금",
+     "amount": 10000000
+    },
+    {
+     "name": "소액암 및 유사암 진단보험금",
+     "amount": 2000000
+    },
+    {
+     "name": "고액암 진단보험금",
+     "amount": 10000000
+    }
+   ],
+   "status": "figma"
+  },
+  "bh_diag": {
+   "name": "뇌 혈관 및 심장 진단 보장",
+   "short": "뇌 혈관 및 심장 진단",
+   "ref_premium": 32791,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.55
+   },
+   "items": [
+    {
+     "name": "뇌혈관질환진단보험금",
+     "amount": 10000000
+    },
+    {
+     "name": "뇌졸중진단보험금",
+     "amount": 5000000
+    },
+    {
+     "name": "뇌출혈진단보험금",
+     "amount": 5000000
+    },
+    {
+     "name": "특정심장병진단보험금",
+     "amount": 5000000
+    },
+    {
+     "name": "허혈성심장질환진단보험금",
+     "amount": 5000000
+    },
+    {
+     "name": "급성심근경색증진단보험금",
+     "amount": 10000000
+    }
+   ],
+   "status": "figma"
+  },
+  "surgery_chemo": {
+   "name": "수술 및 항암치료",
+   "short": "수술 및 항암치료",
+   "ref_premium": 6354,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.9
+   },
+   "items": [
+    {
+     "name": "암 수술보험금(최초 1회)",
+     "amount": 1000000
+    },
+    {
+     "name": "암 수술보험금(수술 1회당)",
+     "amount": 1000000
+    },
+    {
+     "name": "항암방사선 치료보험금",
+     "amount": 1000000
+    },
+    {
+     "name": "항암약물 치료보험금",
+     "amount": 1000000
+    },
+    {
+     "name": "뇌혈관질환 수술보험금",
+     "amount": 2000000
+    },
+    {
+     "name": "특정심장질환 수술보험금",
+     "amount": 1000000
+    },
+    {
+     "name": "허혈성심장질환 수술보험금",
+     "amount": 1000000
+    }
+   ],
+   "status": "figma"
+  },
+  "general_surgery": {
+   "name": "일반 수술 및 응급실 보장",
+   "short": "일반 수술 및 응급실",
+   "ref_premium": 4120,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.9
+   },
+   "items": [
+    {
+     "name": "재해수술보험금",
+     "amount": 1000000
+    },
+    {
+     "name": "질병및재해수술보험금(1~5종)",
+     "amount_text": "2만원~100만원",
+     "amount": 1000000,
+     "amount_min": 20000
+    },
+    {
+     "name": "질병및재해수술보험금(특정수술)",
+     "amount": 1000000
+    },
+    {
+     "name": "응급환자응급실내원진료보험금",
+     "amount": 100000
+    }
+   ],
+   "status": "draft (항목명은 보장급부 문서, 금액·보험료는 가상)"
+  },
+  "hospital": {
+   "name": "입원 보장",
+   "short": "입원",
+   "ref_premium": 9870,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 1.1
+   },
+   "items": [
+    {
+     "name": "입원보험금(1일이상, 120일한도)",
+     "amount": 50000,
+     "unit": "일"
+    },
+    {
+     "name": "중환자실입원보험금(1일이상, 60일한도)",
+     "amount": 50000,
+     "unit": "일"
+    },
+    {
+     "name": "상급종합병원입원보험금(1일이상, 120일한도)",
+     "amount": 50000,
+     "unit": "일"
+    }
+   ],
+   "status": "draft"
+  },
+  "fracture": {
+   "name": "골절 및 깁스 보장",
+   "short": "골절 및 깁스",
+   "ref_premium": 2950,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.8
+   },
+   "items": [
+    {
+     "name": "재해골절진단보험금",
+     "amount": 300000
+    },
+    {
+     "name": "재해골절(치아파절 제외)진단보험금",
+     "amount": 300000
+    },
+    {
+     "name": "깁스(부목치료 제외)치료보험금",
+     "amount": 300000
+    }
+   ],
+   "status": "draft"
+  },
+  "life": {
+   "name": "생활질환 보장",
+   "short": "생활질환",
+   "ref_premium": 5480,
+   "gender_factor": {
+    "M": 1.0,
+    "F": 0.95
+   },
+   "items": [
+    {
+     "name": "갑상선기능항진증치료보험금",
+     "amount": 500000
+    },
+    {
+     "name": "대상포진진단보험금",
+     "amount": 500000
+    },
+    {
+     "name": "위·십이지장및대장용종진단보험금",
+     "amount": 500000
+    },
+    {
+     "name": "통풍진단보험금",
+     "amount": 500000
+    },
+    {
+     "name": "특정갑상선기능저하증진단보험금",
+     "amount": 500000
+    }
+   ],
+   "status": "draft"
+  }
+ },
+ "docs": {
+  "title": "가입 전 꼼꼼히 살펴보세요",
+  "links": [
+   {
+    "id": "summary",
+    "label": "상품요약서",
+    "action": "다운로드 ↓",
+    "url": null
+   },
+   {
+    "id": "method",
+    "label": "사업방법서",
+    "action": "다운로드 ↓",
+    "url": null
+   },
+   {
+    "id": "terms",
+    "label": "보험약관",
+    "action": "다운로드 ↓",
+    "url": null
+   },
+   {
+    "id": "refund",
+    "label": "해약환급금 예시",
+    "action": "자세히보기 >",
+    "url": null
+   }
+  ],
+  "_note": "url이 null이면 프로토타입에서 '자료 URL 미정' 안내만 표시"
+ },
+ "detail_sheet": {
+  "title": "보장내용 자세히보기",
+  "key_limits": [
+   "암진단특약과 소액·유사암진단특약은 동시에 가입해야 하고, 항암방사선치료특약과 항암약물치료특약도 동시에 가입해야 해요.",
+   "고액암진단특약은 암진단특약 가입이 먼저 되어 있어야 해요.",
+   "암 관련 급부(암진단, 고액암진단, 암수술, 항암치료 등)는 가입 후 90일간 보장에서 제외돼요.",
+   "암·뇌혈관·심장 진단 급부는 가입 1년 미만에는 50%만 지급해요.",
+   "고의로 발생시킨 사고, 계약 전 알릴 의무 위반 등은 보험금 지급 또는 보험료 납입면제가 제한될 수 있어요."
+  ],
+  "product_note": "순수보장형(해약환급금 미지급형)이라 납입기간 중 해지하면 해약환급금이 없어요.",
+  "status": "보장급부 정리 문서 기준. Figma에는 이 시트가 없어 임시 구성(draft)"
+ },
+ "bottom": {
+  "label": "맞춤 보험료",
+  "note_default": "기본 조건 기준",
+  "note_changed": "선택 조건 기준",
+  "cta": "이대로 가입하기",
+  "empty_notice": "보장을 1개 이상 추가해 주세요",
+  "dummy_notice": ""
+ },
+ "adjust": {
+  "title_suffix": " 수정",
+  "hint": "보장 금액을 올리거나 내릴 수 있어요. 금액에 따라 월 보험료도 함께 바뀌어요.",
+  "steps": [
+   0.5,
+   0.75,
+   1,
+   1.5,
+   2
+  ],
+  "default": 2,
+  "level_label": "보장 금액",
+  "up": "보장 올리기",
+  "down": "보장 내리기",
+  "apply": "적용",
+  "cancel": "취소",
+  "status": "draft (Figma 없음. 단계와 배율은 임시, 보험료는 금액에 비례하는 가상 계산)",
+  "default_note": "steps 배열에서 기본(1배)의 위치(0부터)"
+ },
+ "budget_caps": {
+  "note": "선택 예산을 월 보험료 상한으로 본다. 걱정 상황이 여러 개일 때 group_order(우선순위) 뒤쪽 보장부터 빼서 상한 안에 맞춘다. max가 null이면 제한 없음. 가장 우선순위가 높은 보장 1개는 상한을 넘어도 남긴다.",
+  "b5": {
+   "max": 49999,
+   "label": "5만원 미만"
+  },
+  "b5_10": {
+   "max": 99999,
+   "label": "5만원 이상 ~ 10만원 미만"
+  },
+  "b10_15": {
+   "max": 149999,
+   "label": "10만원 이상 ~ 15만원 미만"
+  },
+  "b15": {
+   "max": null,
+   "label": "15만원 이상"
+  },
+  "bnone": {
+   "max": null,
+   "label": "아직 정하지 못했어요"
+  }
+ }
+}
