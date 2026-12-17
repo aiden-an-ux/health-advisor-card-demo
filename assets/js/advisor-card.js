@@ -307,11 +307,58 @@
         var cta = el('button', 'ac-hero__cta', esc(h.cta));
         cta.type = 'button';
         cta.addEventListener('click', function () {
+            if (h.cta_action === 'popup' && S.feature_popup) { openFeature(cta); return; }
             var f = chat.querySelector('.ac-block');
             if (f) scrollToNode(f);
         });
         hero.appendChild(cta);
         chat.appendChild(hero);
+    }
+
+    // ===== 상품 특장점 하단 팝업 (히어로 CTA) =====
+    var FEAT_ICONS = {
+        shield: '<path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',
+        coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 9.6c0-1 1.1-1.6 2.4-1.6s2.4.6 2.4 1.6-1.1 1.4-2.4 1.6-2.4.6-2.4 1.7 1.1 1.7 2.4 1.7 2.4-.7 2.4-1.7"/>',
+        percent: '<path d="M7 17L17 7"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/>',
+        waiver: '<rect x="3.5" y="6.5" width="17" height="12" rx="3"/><path d="M3.5 10.5h17M7.5 15h3"/>'
+    };
+    function featIcon(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (FEAT_ICONS[k] || FEAT_ICONS.shield) + '</svg>'; }
+    var feat = null;                    // {dim, sheet, opener}
+    function closeFeature() {
+        if (!feat) return;
+        var f = feat; feat = null;
+        document.removeEventListener('keydown', f.onKey);
+        f.dim.classList.remove('is-on'); f.sheet.classList.remove('is-on');
+        document.body.classList.remove('ac-lock');
+        setTimeout(function () { f.dim.remove(); f.sheet.remove(); }, 260);
+        if (f.opener) f.opener.focus();
+    }
+    function openFeature(opener) {
+        if (feat) return;
+        var P = S.feature_popup;
+        var dim = el('div', 'ac-dim ac-dim--feat');
+        var sheet = el('div', 'ac-sheet ac-sheet--feature');
+        sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'acFeatTitle');
+        sheet.innerHTML =
+            '<button type="button" class="ac-feat__close" aria-label="' + esc(P.close_label || '닫기') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+            '<div class="ac-feat__scroll"><h2 class="ac-feat__title" id="acFeatTitle">' + parts(P.title) + '</h2>' +
+            (P.sub ? '<p class="ac-feat__sub">' + esc(P.sub) + '</p>' : '') +
+            '<ul class="ac-feat__list">' + P.items.map(function (it) {
+                return '<li class="ac-feat__item"><span class="ac-feat__icon">' + featIcon(it.icon) + '</span><div class="ac-feat__txt"><h3>' + parts(it.title) + '</h3>' +
+                    (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</div></li>';
+            }).join('') + '</ul>' +
+            (P.notes && P.notes.length ? '<ul class="ac-feat__notes">' + P.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+        document.body.appendChild(dim); document.body.appendChild(sheet);
+        document.body.classList.add('ac-lock');
+        var onKey = function (e) { if (e.key === 'Escape') closeFeature(); };
+        document.addEventListener('keydown', onKey);
+        feat = { dim: dim, sheet: sheet, opener: opener, onKey: onKey };
+        dim.addEventListener('click', closeFeature);
+        sheet.querySelector('.ac-feat__close').addEventListener('click', closeFeature);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+            dim.classList.add('is-on'); sheet.classList.add('is-on');
+            sheet.querySelector('.ac-feat__close').focus();
+        }); });
     }
 
     function init() {

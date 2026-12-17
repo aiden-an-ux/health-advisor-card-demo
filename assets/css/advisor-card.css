@@ -218,3 +218,27 @@ p{margin:0}
 .ac-sumcard__budget{margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--ac-gray600)}
 .ac-sumcard__budget b.is-in{color:var(--ac-primary-dark)}
 .ac-sumcard__budget b.is-over{color:#d93025}
+
+/* ===== 히어로 CTA : 상품 특장점 하단 팝업 (참고: lpds2 .pop-section.layer / PG54009L) ===== */
+body.ac-lock{overflow:hidden}
+.ac-dim.ac-dim--feat{display:block;opacity:0;visibility:hidden;background:rgba(0,0,0,.6);transition:opacity .3s,visibility 0s .3s}
+.ac-dim.ac-dim--feat.is-on{opacity:1;visibility:visible;transition:opacity .3s}
+.ac-sheet.ac-sheet--feature{display:block;visibility:hidden;padding:0;overflow:hidden;max-height:90vh;transform:translate(-50%,100%);transition:transform .3s cubic-bezier(.65,.05,.36,1),visibility 0s .3s}
+.ac-sheet.ac-sheet--feature.is-on{visibility:visible;transform:translate(-50%,0);transition:transform .3s cubic-bezier(.65,.05,.36,1)}
+.ac-feat__scroll{max-height:90vh;overflow-y:auto;padding:56px 20px 28px;-webkit-overflow-scrolling:touch}
+.ac-feat__close{position:absolute;top:16px;right:16px;z-index:2;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--ac-ink);cursor:pointer}
+.ac-feat__close svg{width:24px;height:24px}
+.ac-feat__title{margin:0;font-size:22px;line-height:1.45;font-weight:700;color:var(--ac-black);white-space:pre-line;word-break:keep-all}
+.ac-feat__title .ac-hl,.ac-feat__txt h3 .ac-hl{color:var(--ac-primary)}
+.ac-feat__sub{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--ac-gray400);word-break:keep-all}
+.ac-feat__list{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+.ac-feat__item{display:flex;align-items:center;gap:12px}
+.ac-feat__icon{flex:none;width:36px;height:36px;border-radius:8px;background:var(--ac-gray50);color:var(--ac-primary);display:flex;align-items:center;justify-content:center}
+.ac-feat__icon svg{width:22px;height:22px}
+.ac-feat__txt{min-width:0}
+.ac-feat__txt h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:var(--ac-black);white-space:pre-line;word-break:keep-all}
+.ac-feat__txt p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--ac-gray400);word-break:keep-all}
+.ac-feat__notes{list-style:none;margin:28px 0 0;padding:16px 0 0;border-top:1px solid var(--ac-gray100);font-size:12px;line-height:1.5;color:var(--ac-gray400);word-break:keep-all}
+.ac-feat__notes li{position:relative;padding-left:10px}
+.ac-feat__notes li:before{content:'\00b7';position:absolute;left:0}
+@media (prefers-reduced-motion:reduce){.ac-dim.ac-dim--feat,.ac-sheet.ac-sheet--feature{transition:none!important}}
