@@ -160,14 +160,18 @@
             return '<div class="ac-item"><p class="ac-item__k">' + esc(it.name) + '</p><p class="ac-item__v">' + esc(itemValue(it, s)) + '</p></div>';
         }).join('');
     }
+    // 보장 담기/빼기 토글 스위치. 켜짐 = 결과에 담김, 꺼짐 = 빠짐(제외된 보장도 같은 스위치로 다시 담는다)
+    function groupToggle(gid, g, on) {
+        return '<button type="button" class="ac-toggle" role="switch" aria-checked="' + on + '" aria-label="' + esc(g.name + (on ? ' 담김' : ' 빠짐')) + '" data-act="toggle-group" data-g="' + gid + '"></button>';
+    }
     function groupHtml(gid, T) {
         var g = R.groups[gid];
         if (!V.active[gid]) {
-            return '<div class="ac-grp"><div class="ac-grp__head"><p class="ac-grp__name">' + esc(g.name) + '</p><div class="ac-grp__right"><p class="ac-grp__price"> </p><span class="ac-grp__vbar"></span><button type="button" class="ac-grp__act" data-act="add" data-g="' + gid + '">추가</button></div></div></div>';
+            return '<div class="ac-grp"><div class="ac-grp__head"><p class="ac-grp__name">' + esc(g.name) + '</p><div class="ac-grp__right">' + groupToggle(gid, g, false) + '</div></div></div>';
         }
         var s = scaleOf(gid);
         var items = itemsHtml(gid);
-        return '<div class="ac-grp"><div class="ac-grp__head"><p class="ac-grp__name">' + esc(g.name) + '</p><div class="ac-grp__right"><button type="button" class="ac-grp__act" data-act="edit-group" data-g="' + gid + '">수정</button><span class="ac-grp__vbar"></span><button type="button" class="ac-grp__act" data-act="remove" data-g="' + gid + '">제거</button></div></div>'
+        return '<div class="ac-grp"><div class="ac-grp__head"><p class="ac-grp__name">' + esc(g.name) + '</p><div class="ac-grp__right"><button type="button" class="ac-grp__act" data-act="edit-group" data-g="' + gid + '">수정</button><span class="ac-grp__vbar"></span>' + groupToggle(gid, g, true) + '</div></div>'
             + '<div class="ac-grp__line"></div><div class="ac-grp__items">' + items + '</div>'
             + '<div class="ac-grp__line"></div><div class="ac-grp__total"><p>월 보험료</p><b>월 ' + won(T.per[gid]) + '원</b></div></div>';
     }
@@ -278,9 +282,13 @@
     root.addEventListener('click', function (e) {
         var b = e.target.closest('[data-act]'); if (!b) return;
         var act = b.getAttribute('data-act'), g = b.getAttribute('data-g');
-        if (act === 'remove') { V.active[g] = false; delete V.level[g]; render(); }
+        if (act === 'toggle-group') {
+            if (V.active[g]) { V.active[g] = false; delete V.level[g]; } else V.active[g] = true;
+            render();
+            var nb = root.querySelector('[data-act="toggle-group"][data-g="' + g + '"]');
+            if (nb && nb.focus) nb.focus({ preventScroll: true });
+        }
         else if (act === 'edit-group') groupSheet(g);
-        else if (act === 'add') { V.active[g] = true; render(); }
         else if (act === 'waiver') { V.waiver = !V.waiver; render(); }
         else if (act === 'edit-person') personSheet();
         else if (act === 'edit-term') optionSheet('보험기간 수정', R.conditions.terms, V.term, function (id) { V.term = id; });
