@@ -26,6 +26,7 @@
     function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
     function toast(msg) {
         var t = document.getElementById('acToast'); if (!t) return;
+        t.style.bottom = '170px';   // 결과 페이지는 하단 고정 바(월 보험료·가입 버튼) 위에 띄운다
         t.textContent = msg; t.classList.add('is-on');
         clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
     }
@@ -190,8 +191,7 @@
         R.group_order.forEach(function (g) { html += groupHtml(g, T); });
         html += '<div class="ac-base"><p class="ac-base__t">' + esc(R.base_contract.title) + '</p><div class="ac-sep"></div>'
             + '<div class="ac-cond__row"><p class="ac-cond__k">' + esc(R.base_contract.death.label) + '</p><div class="ac-cond__v"><b>' + amt(V.death) + '</b><span class="ac-cond__bar">|</span><button type="button" class="ac-edit" data-act="edit-death">수정</button></div></div></div>';
-        html += '<div class="ac-waiver"><div class="ac-waiver__head"><div class="ac-waiver__k"><span>' + esc(R.waiver.label) + '</span>'
-            + '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#293a46" stroke-width="1.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.3-.8.6-.8 1.2" fill="none" stroke="#293a46" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="#293a46"/></svg></div>'
+        html += '<div class="ac-waiver"><div class="ac-waiver__head"><div class="ac-waiver__k"><span>' + esc(R.waiver.label) + '</span></div>'
             + '<button type="button" class="ac-toggle" role="switch" aria-checked="' + V.waiver + '" aria-label="' + esc(R.waiver.label) + '" data-act="waiver"></button></div>'
             + '<p class="ac-waiver__desc">' + esc(R.waiver.desc) + '</p></div>';
         html += '</section><section class="ac-docs"><p class="ac-docs__t">' + esc(R.docs.title) + '</p>'
@@ -294,7 +294,7 @@
         else if (act === 'edit-term') optionSheet('보험기간 수정', R.conditions.terms, V.term, function (id) { V.term = id; });
         else if (act === 'edit-pay') optionSheet('납입기간 수정', R.conditions.pays, V.pay, function (id) { V.pay = id; });
         else if (act === 'edit-death') optionSheet('사망보험금 수정', R.base_contract.death.options.map(function (n) { return { id: String(n), label: amt(n) }; }), String(V.death), function (id) { V.death = +id; });
-        else if (act === 'detail') detailSheet();
+        else if (act === 'detail') toast(R.summary.detail_notice || '실제 보장내용이 보여지게 됩니다(현재는 프로토타입)');
         else if (act === 'doc') {
             var d = byId(R.docs.links, b.getAttribute('data-d'));
             if (d && d.url) window.open(d.url, '_blank'); else toast('자료 URL이 아직 정해지지 않았어요. (프로토타입)');

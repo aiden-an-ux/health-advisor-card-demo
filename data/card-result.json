@@ -7,6 +7,8 @@
   "body": "{pay_text}하고 {term_text} {groups} 보장을 받을 수 있어요",
   "hint": "보장 내용을 확인하고 추가하거나 삭제 할 수 있어요",
   "detail_link": "보장내용 자세히보기 >",
+  "detail_notice": "실제 보장내용이 보여지게 됩니다(현재는 프로토타입)",
+  "detail_notice_status": "요청(2026-12-22): 클릭 시 시트 대신 이 문구를 노출. detail_sheet는 지금 쓰지 않음",
   "budget_text": {
    "lead": "선택하신 보장과 예산을 반영해서 보장을 준비했어요.",
    "ok": "선택하신 예산 안에서 모두 준비할 수 있었어요.",
